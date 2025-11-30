@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder Bachelor Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>🥣 Recipe Finder</h1>
+                <span class="subtitle">Bachelor Edition</span>
+            </div>
+            <nav class="nav-links">
+                <div class="nav-section">
+                    <button id="shopping-list-nav" class="nav-link">🛒 Shopping List</button>
+                    <button id="meal-planner-nav" class="nav-link">📅 Meal Planner</button>
+                </div>
+                <div class="nav-modes">
+                    <button class="mode-btn-nav" data-mode="broke">💸 BROKE</button>
+                    <button class="mode-btn-nav" data-mode="lazy">😴 LAZY</button>
+                    <button class="mode-btn-nav" data-mode="leftover">🥬 LEFTOVER</button>
+                    <button class="mode-btn-nav" data-mode="quick">⚡ QUICK</button>
+                    <button class="mode-btn-nav" data-mode="midnight">🌙 MIDNIGHT</button>
+                    <button class="mode-btn-nav" data-mode="cheap">₹10</button>
+                    <button class="mode-btn-nav" data-mode="gym">💪 GYM</button>
+                </div>
+            </nav>
+            <div class="auth-buttons">
+                <button id="login-btn" class="btn-secondary">Login</button>
+                <button id="logout-btn" class="btn-secondary" style="display:none;">Logout</button>
+                <div id="user-info" style="display:none;"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="search-section">
+            <div class="search-container">
+                <h2>What ingredients do you have?</h2>
+                <div class="search-input-wrapper">
+                    <input type="text" id="ingredient-input" placeholder="Enter ingredients (e.g., chicken, rice, tomato)">
+                    <button id="search-btn" class="search-btn">Find Recipes</button>
+                </div>
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <button id="sidebar-toggle" class="sidebar-toggle">☰ Filters</button>
+            <aside class="sidebar">
+                <div class="filters-section">
+                    <h3>Filters</h3>
+                    <div class="filter-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="veg-toggle">
+                            <span class="checkmark"></span>
+                            Vegetarian only
+                        </label>
+                    </div>
+                    <div class="filter-group">
+                        <label for="cuisine-select">Cuisine:</label>
+                        <select id="cuisine-select">
+                            <option value="">All Cuisines</option>
+                            <option value="Indian">Indian</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Mexican">Mexican</option>
+                            <option value="American">American</option>
+                            <option value="Dessert">Desserts</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="exact-match-toggle">
+                            <span class="checkmark"></span>
+                            Exact match only
+                        </label>
+                    </div>
+                </div>
+
+                <div class="ingredients-section">
+                    <h3>Ingredient Categories</h3>
+                    <div class="category-group">
+                        <h4>Vegetables</h4>
+                        <div class="category-items" id="vegetables">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                    <div class="category-group">
+                        <h4>Pulses</h4>
+                        <div class="category-items" id="pulses">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                    <div class="category-group">
+                        <h4>Spices</h4>
+                        <div class="category-items" id="spices">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                    <div class="category-group">
+                        <h4>Dairy</h4>
+                        <div class="category-items" id="dairy">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                    <div class="category-group">
+                        <h4>Grains</h4>
+                        <div class="category-items" id="grains">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </aside>
+
+            <div class="main-area">
+                <div class="recipes-section">
+                    <div class="section-header">
+                        <h2>Recipes</h2>
+                        <div class="recipe-count" id="recipe-count"></div>
+                    </div>
+                    <div id="recipes-container" class="recipes-grid"></div>
+                </div>
+
+                <div class="additional-sections">
+                    <div class="trending-section">
+                        <h3>Trending Recipes</h3>
+                        <div id="trending-recipes" class="trending-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Shopping List Modal -->
+    <div id="shopping-list-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-shopping-list">&times;</span>
+            <h2>🛒 Shopping List</h2>
+            <ul id="shopping-list" class="shopping-list"></ul>
+            <button id="clear-shopping-list" class="btn-secondary">Clear List</button>
+        </div>
+    </div>
+
+    <!-- Meal Planner Modal -->
+    <div id="meal-planner-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-meal-planner">&times;</span>
+            <h2>📅 Weekly Meal Planner</h2>
+            <button id="generate-plan-btn" class="btn-primary">Generate Plan</button>
+            <div id="meal-plan" class="meal-plan"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
